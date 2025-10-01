@@ -1,0 +1,81 @@
+﻿@model IEnumerable<dominio.Disco>
+
+@{
+    ViewData["Title"] = "Lista de discos";
+}
+
+<h1>Discos</h1>
+
+<p>
+    <a class="btn btn-primary" asp-action="Create">Agregar nuevo disco</a>
+</p>
+<p>
+    <form asp-action="Index" method="get">
+        <input type="text" value="@ViewBag.filtro" class="form-control" name="filtro" placeholder="Buscar el nombre del disco..."/>
+        <button class="btn btn-outline-info" type="submit" style="margin-top: 15px">Buscar</button>
+    </form>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            @* <th>
+                @Html.DisplayNameFor(model => model.Id)
+            </th> *@
+            <th>
+                @Html.DisplayNameFor(model => model.Titulo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FechaLanzamiento)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CantidadCanciones)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Estilo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TipoEdicion)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.UrlTapa)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                @* <td>
+                @Html.DisplayFor(modelItem => item.Id)
+            </td> *@
+                <td>
+                    @Html.DisplayFor(modelItem => item.Titulo)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.FechaLanzamiento)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.CantidadCanciones)
+                </td>
+                <td>
+                    @item.Estilo.Descripcion
+                </td>
+                <td>
+                    @item.TipoEdicion.Descripcion
+                </td>
+                <td>
+                    <img src="@item.UrlTapa" height="50" />
+                </td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-primary">Detalle</a> |
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-success">Modificar</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger">Eliminar</a>
+                    @* @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
+                    @Html.ActionLink("Details", "Details", new { id=item.Id }) |
+                    @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ }) *@
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
